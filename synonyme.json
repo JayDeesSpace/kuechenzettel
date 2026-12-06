@@ -332,7 +332,8 @@
       "kaesesosse fertig",
       "kaesespaetzle",
       "kaesewurst",
-      "ofenkaese"
+      "ofenkaese",
+      "torte"
     ]
   },
   "frischkaese": {
@@ -390,7 +391,16 @@
       "naturquark"
     ],
     "nicht": [
-      "quarkkuchen"
+      "dessert",
+      "erdbeer",
+      "frucht",
+      "himbeer",
+      "kirsch",
+      "pfirsich",
+      "quarkkuchen",
+      "stracciatella",
+      "vanille",
+      "zwerge"
     ]
   },
   "kartoffeln": {
@@ -854,7 +864,6 @@
     ],
     "nicht": [
       "gemuesetaler",
-      "reibekuchen",
       "teig"
     ]
   },
@@ -1236,7 +1245,9 @@
     "bebivita",
     "alete",
     "chips",
+    "haribo",
     "crunchips",
+    "fruchtgummi",
     "kartoffelchips",
     "ritter sport",
     "schoko",
@@ -1245,8 +1256,10 @@
     "fertiggericht",
     "instamash",
     "pastasauce",
+    "katjes",
     "eintopf",
     "suppe",
+    "trolli",
     "pizza",
     "kartoffeltopf",
     "reistopf",
