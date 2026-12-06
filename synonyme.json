@@ -1,0 +1,1202 @@
+{
+  "_hinweis": "Pro Schluessel drei Felder, mindestens einer der beiden Trefferwege: 'treffer' = Muster, die allein eindeutig sind. Sie greifen an einer Wortgrenze, damit 'mett' nicht in 'Limette' und 'essig' nicht in 'fluessig' steckt; Komposita mit dem Muster VORNE ('Hackfleischsosse') passen trotzdem. Steht das Muster im Kompositum HINTEN ('Rostbratwurst', 'Fruchtjoghurt', 'Huettenkaese'), braucht es einen '*' davor und wird dann als reiner Teilstring gesucht — nur fuer lange, eindeutige Woerter vertretbar, bei 'lauch' waere 'Baerlauch' die Folge. 'alle' = UND-Regeln fuer Faelle, in denen kein Einzelwort taugt — eine Liste von Slots, aus jedem Slot muss eines der Muster vorkommen, Teilstring ohne Wortgrenze; mehrere Regeln sind ODER-verknuepft. Beispiel: [[[\"vegan\",\"veget\"],[\"bratwurst\",\"frikadell\"]]] — 'vegan' allein findet Joghurt und Schokolade, 'bratwurst' allein das Original aus Fleisch. UND-Regeln sind die Ausnahme. 'nicht' = Vetos (Teilstring), gelten fuer beide Trefferwege. '_nicht_global' unten gilt zusaetzlich fuer JEDEN Schluessel (Tiernahrung, Babynahrung, Knabberzeug, Fertiggerichte, Pizza) — dort eintragen, was nie die gesuchte Zutat ist, statt es in jeden Schluessel zu kopieren. Ein Schluessel, der eines dieser Vetos ausnahmsweise nicht will, listet es unter 'trotzdem'. Schreibweise ist egal: Muster UND Schluesselnamen laufen durch dieselbe Normalisierung wie die Produktnamen (klein, ae/oe/ue/ss, Bindestrich zu Leerzeichen). Ergaenzen ist ausdruecklich erwuenscht — jeder Fehltreffer, der dir auffaellt, gehoert als Veto hier rein.",
+  "butter": {
+    "treffer": [
+      "butter",
+      "kaergarden",
+      "suessrahm"
+    ],
+    "nicht": [
+      "butter toast",
+      "butter vanille",
+      "butterbrezel",
+      "butterkaese",
+      "butterkeks",
+      "buttermilch",
+      "butterschinken",
+      "butterschmalz",
+      "butterspezialitaeten",
+      "erdnussbutter",
+      "knoblauchbutter",
+      "kraeuterbutter",
+      "nussbutter"
+    ]
+  },
+  "margarine": {
+    "treffer": [
+      "margarine",
+      "laetta",
+      "rama",
+      "becel"
+    ]
+  },
+  "sahne": {
+    "treffer": [
+      "schlagsahne",
+      "sahne",
+      "rahm",
+      "creme fraiche",
+      "schmand"
+    ],
+    "nicht": [
+      "dessert",
+      "instant",
+      "kefir",
+      "knorr",
+      "maggi",
+      "rahm gemuese",
+      "rahm-gemuese",
+      "rahmgurken",
+      "rahmkaese",
+      "rahmsauce",
+      "rahmsosse",
+      "sahnebonbon",
+      "sahnedessert",
+      "sahnehering",
+      "sahnejoghurt",
+      "sahneleberwurst",
+      "sahnemeerrettich",
+      "sahnepudding",
+      "sahnequark",
+      "schlemmerfilet",
+      "sahnesosse",
+      "sahnesteif",
+      "thomy",
+      "tortellini"
+    ]
+  },
+  "creme fraiche": {
+    "treffer": [
+      "creme fraiche",
+      "schmand"
+    ],
+    "nicht": [
+      "dip",
+      "knorr",
+      "maggi",
+      "schnittlauch fertig"
+    ]
+  },
+  "milch": {
+    "treffer": [
+      "vollmilch",
+      "h-milch",
+      "frischmilch",
+      "landmilch",
+      "milch"
+    ],
+    "nicht": [
+      "buttermilch",
+      "cremebad",
+      "duschbad",
+      "hafermilch",
+      "kokosmilch",
+      "kondensmilch",
+      "mandelmilch",
+      "milch-schnitte",
+      "milch-schnitten",
+      "milchbrei",
+      "milchbroetchen",
+      "milchcreme",
+      "milchkaffee",
+      "milchmix",
+      "milchproteine",
+      "milchreis",
+      "milchriegel",
+      "milchschnitte",
+      "muellermilch",
+      "schaumbad",
+      "schokomilch",
+      "sojamilch"
+    ]
+  },
+  "eier": {
+    "treffer": [
+      "eier",
+      "freilandei",
+      "bodenhaltung",
+      "bio-eier"
+    ],
+    "nicht": [
+      "eierbecher",
+      "eierlikoer",
+      "eiernudeln",
+      "eiersalat",
+      "eierspaetzle",
+      "ueberraschungsei"
+    ]
+  },
+  "hackfleisch": {
+    "treffer": [
+      "*hackfleisch",
+      "gemischtes hack",
+      "rinderhack",
+      "schweinehack"
+    ],
+    "nicht": [
+      "hacksteak",
+      "hackbraten",
+      "hackepeter"
+    ]
+  },
+  "haehnchen": {
+    "treffer": [
+      "haehnchen",
+      "haehnchenbrust",
+      "haehnchenfilet",
+      "chickenwings",
+      "haehnchenschenkel",
+      "haehnchenflue"
+    ],
+    "nicht": [
+      "chicken nuggets",
+      "haehnchen nuggets",
+      "herta finesse"
+    ]
+  },
+  "pute": {
+    "treffer": [
+      "pute",
+      "puten",
+      "truthahn"
+    ],
+    "nicht": [
+      "putenbrust aufschnitt",
+      "herta finesse"
+    ]
+  },
+  "schwein": {
+    "treffer": [
+      "schweine",
+      "schweinebauch",
+      "schweineschulter",
+      "schweinebraten",
+      "*kotelett",
+      "lummersteak",
+      "nackensteak",
+      "spareribs",
+      "schopfbraten"
+    ],
+    "nicht": [
+      "fix fuer",
+      "sauce fuer",
+      "schweinekrusten",
+      "schweinemett",
+      "schweineschmalz",
+      "schweinshaxe fertig",
+      "sosse fuer",
+      "wuerzmischung"
+    ]
+  },
+  "bacon": {
+    "treffer": [
+      "bacon",
+      "fruehstuecksspeck",
+      "baconstreifen",
+      "bauchscheiben"
+    ]
+  },
+  "speck": {
+    "treffer": [
+      "speck",
+      "schinkenwuerfel",
+      "bacon"
+    ],
+    "nicht": [
+      "specksteine"
+    ]
+  },
+  "schinken": {
+    "treffer": [
+      "*schinken",
+      "schinkenwuerfel",
+      "kochschinken",
+      "serranoschinken"
+    ],
+    "nicht": [
+      "schinkenwurst",
+      "schinkenmettwurst",
+      "schinkenspicker"
+    ]
+  },
+  "wuerstchen": {
+    "treffer": [
+      "wiener",
+      "*bockwurst",
+      "hot dog",
+      "*wuerstchen",
+      "frankfurter",
+      "bruehwuerstchen"
+    ]
+  },
+  "bratwurst": {
+    "treffer": [
+      "*bratwurst",
+      "rostbratwurst",
+      "griller"
+    ]
+  },
+  "kaese gerieben": {
+    "treffer": [
+      "reibekaese",
+      "pizzakaese",
+      "streukaese"
+    ],
+    "alle": [
+      [
+        [
+          "gerieben",
+          "geriebene",
+          "reibe",
+          "streu"
+        ],
+        [
+          "kaese",
+          "gouda",
+          "emmentaler",
+          "mozzarella",
+          "edamer",
+          "cheddar",
+          "parmesan",
+          "pizza",
+          "gratin"
+        ]
+      ]
+    ],
+    "nicht": [
+      "parmesan gerieben"
+    ]
+  },
+  "kaese": {
+    "treffer": [
+      "gouda",
+      "cheddar",
+      "emmentaler",
+      "butterkaese",
+      "mozzarella",
+      "edamer",
+      "bergkaese",
+      "schnittkaese",
+      "*kaese"
+    ],
+    "nicht": [
+      "fleischkaese",
+      "kaesebeisser",
+      "kaesegebaeck",
+      "kaesekrainer",
+      "kaesekuchen",
+      "kaeseleberwurst",
+      "kaesesalami",
+      "kaesesosse fertig",
+      "kaesespaetzle",
+      "kaesewurst"
+    ]
+  },
+  "frischkaese": {
+    "treffer": [
+      "frischkaese",
+      "philadelphia",
+      "patros",
+      "chavroux",
+      "sour cream"
+    ]
+  },
+  "mozzarella": {
+    "treffer": [
+      "mozzarella"
+    ]
+  },
+  "joghurt": {
+    "treffer": [
+      "*joghurt",
+      "skyr"
+    ],
+    "nicht": [
+      "aufstrich",
+      "cheese cake",
+      "cheesecake",
+      "dressing",
+      "drink joghurt",
+      "frischkaese",
+      "geschmack",
+      "joghurette",
+      "joghurt butter",
+      "joghurt dressing",
+      "joghurt drink",
+      "joghurtbutter",
+      "joghurtdressing",
+      "joghurtdrink",
+      "laetta",
+      "margarine",
+      "pudding",
+      "skyr drink",
+      "trinkjoghurt"
+    ]
+  },
+  "quark": {
+    "treffer": [
+      "*quark",
+      "naturquark"
+    ],
+    "nicht": [
+      "quarkkuchen"
+    ]
+  },
+  "kartoffeln": {
+    "treffer": [
+      "kartoffeln",
+      "drillinge",
+      "speisekartoffeln",
+      "kartoffel "
+    ],
+    "nicht": [
+      "bratkartoffeln",
+      "gnocchi",
+      "kartoffel pommes",
+      "kartoffelbrot",
+      "kartoffelecken fertig",
+      "kartoffelgratin",
+      "kartoffel kloesse",
+      "kartoffel knoedel",
+      "kartoffelknoedel",
+      "kartoffelpuffer",
+      "kartoffelsalat",
+      "kartoffelsuppe",
+      "kartoffeltaschen",
+      "kroketten",
+      "popp",
+      "pueree",
+      "roesti",
+      "rosmarin",
+      "rosmarinkartoffeln",
+      "stampf kartoffeln",
+      "stampfkartoffeln",
+      "wuerstchen"
+    ]
+  },
+  "zwiebel": {
+    "treffer": [
+      "zwiebel",
+      "lauchzwiebel"
+    ],
+    "nicht": [
+      "hackbraten",
+      "roestzwiebel",
+      "wurst",
+      "zwiebelmettwurst",
+      "zwiebelsuppe"
+    ]
+  },
+  "lauch": {
+    "treffer": [
+      "lauch",
+      "porree"
+    ],
+    "nicht": [
+      "knoblauch",
+      "lauchzwiebel"
+    ]
+  },
+  "knoblauch": {
+    "treffer": [
+      "knoblauch"
+    ],
+    "nicht": [
+      "granulat",
+      "knoblauchbrot",
+      "knoblauchbutter",
+      "knoblauchsauce",
+      "knoblauchwurst",
+      "kochpaste",
+      "pulver",
+      "salami"
+    ]
+  },
+  "paprika": {
+    "treffer": [
+      "*paprika",
+      "spitzpaprika"
+    ],
+    "nicht": [
+      "antipasti",
+      "croutinos",
+      "edelsuess",
+      "funny frisch",
+      "hering",
+      "jumpys",
+      "mortadella",
+      "paprika gewuerz",
+      "paprikachips",
+      "rahmkaese",
+      "salami",
+      "wurst"
+    ]
+  },
+  "tomaten": {
+    "treffer": [
+      "tomaten",
+      "passierte tomaten",
+      "tomatenmark",
+      "cherrytomaten"
+    ],
+    "nicht": [
+      "tomaten ketchup",
+      "tomatenketchup",
+      "tomatenmark tube",
+      "tomatensauce",
+      "tomatensauce fertig",
+      "tomatensosse",
+      "tomatensuppe"
+    ]
+  },
+  "zucchini": {
+    "treffer": [
+      "zucchini"
+    ]
+  },
+  "moehren": {
+    "treffer": [
+      "moehren",
+      "karotten",
+      "moehre"
+    ],
+    "nicht": [
+      "moehrensaft"
+    ]
+  },
+  "blumenkohl": {
+    "treffer": [
+      "blumenkohl"
+    ]
+  },
+  "brokkoli": {
+    "treffer": [
+      "brokkoli",
+      "broccoli"
+    ]
+  },
+  "spinat": {
+    "treffer": [
+      "spinat"
+    ]
+  },
+  "spitzkohl": {
+    "treffer": [
+      "spitzkohl",
+      "weisskohl",
+      "kohl"
+    ],
+    "nicht": [
+      "kohlrabi",
+      "blumenkohl",
+      "rosenkohl"
+    ]
+  },
+  "chicoree": {
+    "treffer": [
+      "chicoree"
+    ]
+  },
+  "kichererbsen": {
+    "treffer": [
+      "kichererbsen"
+    ]
+  },
+  "linsen": {
+    "treffer": [
+      "linsen"
+    ],
+    "nicht": [
+      "linsensuppe fertig"
+    ]
+  },
+  "kidneybohnen": {
+    "treffer": [
+      "kidney",
+      "kidneybohnen"
+    ],
+    "nicht": [
+      "baked beans"
+    ]
+  },
+  "mais": {
+    "treffer": [
+      "mais"
+    ],
+    "nicht": [
+      "maiskeimoel",
+      "cornflakes",
+      "maishaehnchen",
+      "maisstaerke"
+    ]
+  },
+  "nudeln": {
+    "treffer": [
+      "bandnudeln",
+      "cannelloni",
+      "conchiglie",
+      "farfalle",
+      "fusilli",
+      "hoernchen",
+      "lasagne",
+      "linguine",
+      "macaroni",
+      "makkaroni",
+      "*nudeln",
+      "orecchiette",
+      "pasta",
+      "penne",
+      "ravioli",
+      "rigatoni",
+      "rotini",
+      "spaghetti",
+      "tagliatelle",
+      "tortellini",
+      "tortiglioni"
+    ],
+    "nicht": [
+      "asia nudeln fertig",
+      "instantnudeln",
+      "nudelsalat"
+    ]
+  },
+  "cannelloni": {
+    "treffer": [
+      "cannelloni"
+    ]
+  },
+  "reis": {
+    "treffer": [
+      "reis",
+      "basmati",
+      "langkorn"
+    ],
+    "nicht": [
+      "kritharaki",
+      "milchreis",
+      "reisnudel",
+      "reissirup",
+      "reiswaffel"
+    ]
+  },
+  "spaetzle": {
+    "treffer": [
+      "spaetzle",
+      "schupfnudel",
+      "gnocchi"
+    ]
+  },
+  "mehl": {
+    "treffer": [
+      "mehl",
+      "dinkelmehl",
+      "weizenmehl",
+      "type 405",
+      "type 550"
+    ],
+    "nicht": [
+      "mehlschwitze",
+      "mehlklosschen"
+    ]
+  },
+  "hefe": {
+    "treffer": [
+      "hefe",
+      "trockenhefe"
+    ],
+    "nicht": [
+      "hefeteig fertig",
+      "hefeextrakt"
+    ]
+  },
+  "pizzateig": {
+    "treffer": [
+      "pizzateig",
+      "blaetterteig",
+      "flammkuchenteig",
+      "muerbeteig"
+    ]
+  },
+  "toast": {
+    "treffer": [
+      "toast",
+      "sandwich"
+    ],
+    "nicht": [
+      "aufstrich",
+      "creme",
+      "dip",
+      "fruity",
+      "gurke",
+      "gurken",
+      "gurkenmix",
+      "hengstenberg",
+      "mayo",
+      "relish",
+      "remoulade",
+      "sandwich gurken",
+      "spread",
+      "toastbrot suess"
+    ]
+  },
+  "baguette": {
+    "treffer": [
+      "baguette",
+      "ciabatta"
+    ],
+    "nicht": [
+      "bolo-baguette"
+    ]
+  },
+  "broetchen": {
+    "treffer": [
+      "broetchen",
+      "burger buns",
+      "buns"
+    ]
+  },
+  "tortillas": {
+    "treffer": [
+      "tortilla",
+      "wraps",
+      "weizenfladen"
+    ],
+    "nicht": [
+      "tortilla chips"
+    ]
+  },
+  "bbq-sauce": {
+    "treffer": [
+      "bbq",
+      "barbecue"
+    ],
+    "nicht": [
+      "chicken"
+    ]
+  },
+  "ketchup": {
+    "treffer": [
+      "*ketchup"
+    ]
+  },
+  "pesto": {
+    "treffer": [
+      "pesto"
+    ]
+  },
+  "currypaste": {
+    "treffer": [
+      "currypaste",
+      "curry paste",
+      "curryp"
+    ],
+    "nicht": [
+      "curry pulver",
+      "currypulver",
+      "currywurst"
+    ]
+  },
+  "kokosmilch": {
+    "treffer": [
+      "kokosmilch",
+      "kokos curry"
+    ],
+    "nicht": [
+      "kokosraspel"
+    ]
+  },
+  "bruehe": {
+    "treffer": [
+      "bruehe",
+      "bouillon",
+      "fond"
+    ],
+    "nicht": [
+      "fondor",
+      "geschmacksverstaerker",
+      "streuwuerze",
+      "wuerzmittel"
+    ]
+  },
+  "oel": {
+    "treffer": [
+      "rapsoel",
+      "olivenoel",
+      "sonnenblumenoel"
+    ],
+    "nicht": [
+      "oelsardinen"
+    ]
+  },
+  "gruene bohnen": {
+    "treffer": [
+      "gruene bohnen",
+      "stangenbohnen",
+      "brechbohnen",
+      "prinzessbohnen",
+      "buschbohnen"
+    ]
+  },
+  "tomatenmark": {
+    "treffer": [
+      "tomatenmark",
+      "passata",
+      "passierte tomaten"
+    ]
+  },
+  "jalapenos": {
+    "treffer": [
+      "jalapeno",
+      "peperoni",
+      "chilischote"
+    ]
+  },
+  "eisbergsalat": {
+    "treffer": [
+      "eisbergsalat",
+      "eisberg",
+      "kopfsalat",
+      "salatherz"
+    ],
+    "nicht": [
+      "salatdressing",
+      "nudelsalat",
+      "kartoffelsalat",
+      "krautsalat"
+    ]
+  },
+  "schnitzel": {
+    "treffer": [
+      "*schnitzel",
+      "*kotelett",
+      "putenschnitzel",
+      "lummersteak"
+    ],
+    "nicht": [
+      "schnitzelbroetchen"
+    ]
+  },
+  "roesti": {
+    "treffer": [
+      "roesti",
+      "kartoffelpuffer",
+      "reibekuchen"
+    ],
+    "nicht": [
+      "gemuesetaler",
+      "reibekuchen",
+      "teig"
+    ]
+  },
+  "wedges": {
+    "treffer": [
+      "wedges",
+      "pommes",
+      "kartoffelspalten",
+      "backofenkartoffel"
+    ],
+    "nicht": [
+      "salz kartoffel pommes"
+    ]
+  },
+  "senf": {
+    "treffer": [
+      "senf"
+    ],
+    "nicht": [
+      "dressing",
+      "honig senf",
+      "meerrettich",
+      "salatdressing",
+      "salatsauce",
+      "salatsosse",
+      "senfkoerner",
+      "senfsauce fertig"
+    ]
+  },
+  "essig": {
+    "treffer": [
+      "apfelessig",
+      "balsamico",
+      "weinessig",
+      "essig"
+    ]
+  },
+  "naan": {
+    "treffer": [
+      "naan",
+      "fladenbrot",
+      "pita",
+      "tortillabrot"
+    ]
+  },
+  "club-mate": {
+    "treffer": [
+      "club-mate",
+      "club mate",
+      "mate"
+    ],
+    "nicht": [
+      "tomate",
+      "matcha"
+    ]
+  },
+  "kondensmilch": {
+    "treffer": [
+      "kondensmilch",
+      "kaffeesahne"
+    ]
+  },
+  "schmelzkaese": {
+    "treffer": [
+      "schmelzkaese",
+      "scheibletten",
+      "chester",
+      "cheddar scheiben"
+    ]
+  },
+  "rinderrouladen": {
+    "treffer": [
+      "rinderrouladen",
+      "rouladen"
+    ],
+    "nicht": [
+      "kohlrouladen",
+      "gemueserouladen",
+      "lachsrouladen"
+    ]
+  },
+  "leberkaese": {
+    "treffer": [
+      "leberkaese",
+      "fleischkaese"
+    ]
+  },
+  "feta": {
+    "treffer": [
+      "feta",
+      "balkankaese",
+      "hirtenkaese",
+      "schafskaese",
+      "patros"
+    ]
+  },
+  "buttermilch": {
+    "treffer": [
+      "buttermilch",
+      "kefir"
+    ]
+  },
+  "schnittlauch": {
+    "treffer": [
+      "schnittlauch"
+    ]
+  },
+  "rotkohl": {
+    "treffer": [
+      "rotkohl",
+      "blaukraut"
+    ]
+  },
+  "blauschimmelkaese": {
+    "treffer": [
+      "blauschimmel",
+      "gorgonzola",
+      "roquefort",
+      "bavaria blu",
+      "danish blue"
+    ]
+  },
+  "honig": {
+    "treffer": [
+      "honig"
+    ],
+    "nicht": [
+      "honigmelone",
+      "honigkuchen",
+      "honig senf"
+    ]
+  },
+  "parmesan": {
+    "treffer": [
+      "parmesan",
+      "grana padano",
+      "pecorino"
+    ]
+  },
+  "mayonnaise": {
+    "treffer": [
+      "mayonnaise",
+      "mayo"
+    ]
+  },
+  "sellerie": {
+    "treffer": [
+      "sellerie",
+      "staudensellerie",
+      "knollensellerie"
+    ],
+    "nicht": [
+      "selleriesalz"
+    ]
+  },
+  "fenchel": {
+    "treffer": [
+      "fenchel"
+    ],
+    "nicht": [
+      "fenchelsamen",
+      "fencheltee"
+    ]
+  },
+  "lamm": {
+    "treffer": [
+      "lamm",
+      "lammhack",
+      "lammkeule",
+      "lammfilet",
+      "ziegenfleisch"
+    ],
+    "nicht": [
+      "caneo",
+      "lammfell",
+      "trockenfutter"
+    ]
+  },
+  "ente": {
+    "treffer": [
+      "entenbrust",
+      "ente ",
+      "entenkeule"
+    ]
+  },
+  "suppengemuese": {
+    "treffer": [
+      "suppengemuese",
+      "suppengruen"
+    ]
+  },
+  "rind": {
+    "treffer": [
+      "rindfleisch",
+      "rinderbraten",
+      "rindergulasch",
+      "rinderhuefte",
+      "rumpsteak",
+      "roastbeef",
+      "tafelspitz",
+      "rinderfilet",
+      "hohe rippe",
+      "rinderbrust",
+      "rib eye",
+      "entrecote"
+    ],
+    "nicht": [
+      "bratensauce",
+      "corned beef",
+      "in sauce",
+      "in sosse",
+      "rinderhack",
+      "rinderwurst"
+    ]
+  },
+  "sauerkraut": {
+    "treffer": [
+      "sauerkraut",
+      "weinkraut",
+      "filderkraut"
+    ]
+  },
+  "ricotta": {
+    "treffer": [
+      "ricotta"
+    ]
+  },
+  "currypulver": {
+    "treffer": [
+      "currypulver",
+      "curry pulver",
+      "madras",
+      "garam masala"
+    ],
+    "nicht": [
+      "currywurst",
+      "currypaste",
+      "curryketchup",
+      "curry gewuerz ketchup"
+    ]
+  },
+  "bier": {
+    "treffer": [
+      "bier",
+      "pils",
+      "malzbier",
+      "bockbier",
+      "weizenbier",
+      "landbier",
+      "kellerbier",
+      "dunkles"
+    ],
+    "nicht": [
+      "bierschinken",
+      "bierwurst",
+      "biergarten",
+      "alkoholfrei",
+      "radler",
+      "biermischgetraenk"
+    ]
+  },
+  "fleischersatz": {
+    "treffer": [
+      "tofu",
+      "seitan",
+      "tempeh",
+      "jackfruit",
+      "beyond meat",
+      "green mountain",
+      "garden gourmet",
+      "vivera",
+      "like chicken",
+      "like bratwurst",
+      "like hack",
+      "like nuggets",
+      "like doener",
+      "like gyros",
+      "likemeat",
+      "like meat",
+      "valess",
+      "my veggie",
+      "plant based",
+      "plant-based",
+      "soja schnetzel",
+      "sojaschnetzel",
+      "sojagranulat",
+      "erbsenprotein"
+    ],
+    "alle": [
+      [
+        [
+          "vegan",
+          "veget",
+          "veggie",
+          "fleischfrei",
+          "fleischlos"
+        ],
+        [
+          "frikadell",
+          "bulette",
+          "wuerst",
+          "bratwurst",
+          "schnitzel",
+          "nugget",
+          "hack",
+          "gulasch",
+          "geschnetzelt",
+          "schnetzel",
+          "medaillon",
+          "steak",
+          "filet",
+          "chicken",
+          "huhn",
+          "haehnchen",
+          "aufschnitt",
+          "salami",
+          "mortadella",
+          "leberwurst",
+          "cordon",
+          "gyros",
+          "doener",
+          "kebab",
+          "burger patt",
+          "bratstreifen",
+          "mett",
+          "cevapcici",
+          "koefte",
+          "balls"
+        ]
+      ]
+    ],
+    "nicht": [
+      "joghurtalternative",
+      "joghurt alternative",
+      "kaesealternative",
+      "milchalternative",
+      "sahnealternative",
+      "eyelike",
+      "muesli",
+      "schokolade",
+      "streusel",
+      "buns",
+      "meerrettich"
+    ]
+  },
+  "erbsen": {
+    "treffer": [
+      "erbsen",
+      "*erbsen",
+      "tk erbsen"
+    ],
+    "nicht": [
+      "kichererbse",
+      "zuckerschote",
+      "erbsensuppe",
+      "erbseneintopf"
+    ]
+  },
+  "_nicht_global": [
+    "hundenass",
+    "katzennass",
+    "hundetrocken",
+    "katzentrocken",
+    "hundefutter",
+    "katzenfutter",
+    "tiernahrung",
+    "alleinfuttermittel",
+    "purina",
+    "whiskas",
+    "perfect fit",
+    "pedigree",
+    "sheba",
+    "kitekat",
+    "rinti",
+    "dreamies",
+    "felix knabber",
+    "catsan",
+    "hipp",
+    "bebivita",
+    "alete",
+    "chips",
+    "crunchips",
+    "kartoffelchips",
+    "ritter sport",
+    "schoko",
+    "frankonia",
+    "milka",
+    "fertiggericht",
+    "instamash",
+    "pastasauce",
+    "eintopf",
+    "suppe",
+    "pizza",
+    "kartoffeltopf",
+    "reistopf",
+    "nudeltopf",
+    "gemuesetopf",
+    "topf mit",
+    "baked potato",
+    "feinkostsalat",
+    "fertigsalat",
+    "kartoffelcreme",
+    "kartoffelbrei",
+    "puerree",
+    "puree",
+    "erasco",
+    "sottoceneri",
+    "5 minuten terrine",
+    "terrine",
+    "maggi fix",
+    "knorr fix",
+    "fix fuer",
+    "airfryer"
+  ]
+}

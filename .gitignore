@@ -1,0 +1,40 @@
+# Was nie ins Repo gehört: Geheimnisse, eigene Einstellungen, Laufzeitdaten
+# und die eigenen Rezepte.
+
+# Geheimnisse und Sitzungen
+.env
+env.txt
+picnic_session.json
+token.json
+*.token
+
+# Eigene Einstellungen
+config.toml
+
+# Laufzeitdaten
+snapshot*.json
+angebote_cache.json
+*_cache.json
+cron.log
+*.log
+cron_state.json
+
+# Eigene Rezepte und Kochlog gehören dir, nicht dem Repo.
+# beispiel/ ist ausgenommen und wird mitgeliefert.
+/rezepte/
+/kochlog.md
+/anker.json
+
+# Betriebssystem — der Finder legt sie in jedem geöffneten Ordner an
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Optionaler eigener Picnic-Rückfallweg, nicht Teil des Repos
+picnic_promos_v2.py
+picnic_discover.py

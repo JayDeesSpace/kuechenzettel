@@ -1,0 +1,414 @@
+{
+  "_hinweis": "Erkennt aus Rezeptname, Zutaten und Angebotsankern, was in einem Gericht steckt. Gleiche Regelsemantik wie synonyme.json: 'treffer' greift am Wortanfang, mit '*' davor als Teilstring, 'nicht' ist ein Veto. Ein Muster greift nur am ANFANG eines Wortes, nicht am Ende — 'hack' trifft also 'Hackfleisch', aber auch 'hacken'; kurze Wörter deshalb sparsam einsetzen. Englische Muster stehen dabei, weil Kochbuchregister oft englische Rezeptnamen tragen. Das ist eine Heuristik aus Zutatennamen und KEIN Allergieschutz: versteckte Zutaten (Nüsse im Pesto, Spuren in Fertigprodukten) fallen durch. Was fehlt oder falsch erkannt wird, auf der Rezeptkarte mit **Enthält:** korrigieren.",
+  "_oberbegriffe": {
+    "fleisch": [
+      "schwein",
+      "rind",
+      "gefluegel",
+      "lamm",
+      "wild"
+    ]
+  },
+  "_anzeige": {
+    "fleisch": "Fleisch",
+    "schwein": "Schwein",
+    "rind": "Rind",
+    "gefluegel": "Geflügel",
+    "lamm": "Lamm",
+    "wild": "Wild",
+    "fisch": "Fisch",
+    "meeresfruechte": "Meeresfrüchte",
+    "pilze": "Pilze",
+    "nuesse": "Nüsse",
+    "erdnuesse": "Erdnüsse",
+    "sesam": "Sesam",
+    "alkohol": "Alkohol"
+  },
+  "fleisch": {
+    "treffer": [
+      "hackfleisch",
+      "*hackfleisch",
+      "hack",
+      "gehacktes",
+      "*bratwurst",
+      "*wuerstchen",
+      "*wurst",
+      "mett",
+      "gulasch",
+      "frikadelle",
+      "bulette",
+      "fleisch",
+      "*fleisch",
+      "schnitzel",
+      "*kotelett",
+      "steak",
+      "meat",
+      "sausage",
+      "carne",
+      "cordon bleu",
+      "bolognese",
+      "bolo",
+      "ragout",
+      "ragu"
+    ],
+    "nicht": [
+      "fleischersatz",
+      "vegan",
+      "vegetar",
+      "veggie",
+      "fleischtomate",
+      "fleischlos",
+      "fleischfrei",
+      "fruchtfleisch",
+      "kokosfleisch",
+      "like",
+      "soja",
+      "seitan",
+      "tofu",
+      "blumenkohlsteak",
+      "selleriesteak",
+      "kohlsteak",
+      "sellerieschnitzel",
+      "kohlrabischnitzel",
+      "gemueseschnitzel",
+      "gemuese gulasch",
+      "gemuesegulasch",
+      "pilz gulasch",
+      "pilzgulasch",
+      "linsen gulasch",
+      "linsengulasch",
+      "meatless",
+      "linsenbolognese",
+      "linsen bolognese",
+      "gemueseragout",
+      "pilzragout",
+      "pilz ragout",
+      "gemuese ragout"
+    ]
+  },
+  "schwein": {
+    "treffer": [
+      "schwein",
+      "*schwein",
+      "speck",
+      "*speck",
+      "schinken",
+      "*schinken",
+      "bacon",
+      "pancetta",
+      "guanciale",
+      "chorizo",
+      "salami",
+      "leberkaese",
+      "kassler",
+      "kasseler",
+      "pulled pork",
+      "pork",
+      "prosciutto",
+      "spareribs"
+    ],
+    "nicht": [
+      "meerschwein",
+      "veggie",
+      "vegan",
+      "vegetar",
+      "like"
+    ]
+  },
+  "rind": {
+    "treffer": [
+      "rind",
+      "*rinder",
+      "beef",
+      "roastbeef",
+      "rumpsteak",
+      "entrecote",
+      "tafelspitz",
+      "rouladen",
+      "brisket",
+      "rolladen",
+      "sucuk"
+    ],
+    "nicht": [
+      "veggie",
+      "vegan",
+      "vegetar",
+      "like"
+    ]
+  },
+  "gefluegel": {
+    "treffer": [
+      "haehnchen",
+      "*haehnchen",
+      "huhn",
+      "huehn",
+      "*huehner",
+      "hendl",
+      "chicken",
+      "pute",
+      "*puten",
+      "truthahn",
+      "turkey",
+      "ente",
+      "*enten",
+      "gans",
+      "duck",
+      "gefluegel",
+      "*gefluegel"
+    ],
+    "nicht": [
+      "veggie",
+      "vegan",
+      "vegetar",
+      "like",
+      "chickpea",
+      "kichererbse",
+      "entenmuschel"
+    ]
+  },
+  "lamm": {
+    "treffer": [
+      "lamm",
+      "lamb",
+      "mutton",
+      "hammel"
+    ],
+    "nicht": [
+      "lammsalat"
+    ]
+  },
+  "wild": {
+    "treffer": [
+      "hirsch",
+      "*hirsch",
+      "reh",
+      "wildschwein",
+      "venison",
+      "elk",
+      "deer",
+      "kaninchen",
+      "rabbit",
+      "hase"
+    ],
+    "nicht": [
+      "rehruecken kuchen",
+      "haselnuss",
+      "hasel"
+    ]
+  },
+  "fisch": {
+    "treffer": [
+      "*fisch",
+      "fish",
+      "lachs",
+      "*lachs",
+      "salmon",
+      "thunfisch",
+      "tuna",
+      "kabeljau",
+      "dorsch",
+      "seelachs",
+      "forelle",
+      "trout",
+      "hering",
+      "*hering",
+      "makrele",
+      "mackerel",
+      "sardine",
+      "sardelle",
+      "anchovis",
+      "anchovy",
+      "scholle",
+      "zander",
+      "barsch",
+      "pangasius",
+      "tilapia",
+      "heilbutt",
+      "rotbarsch",
+      "karpfen",
+      "matjes",
+      "rollmops",
+      "surimi",
+      "angler"
+    ],
+    "nicht": [
+      "fischers",
+      "fischer ",
+      "tintenfisch"
+    ]
+  },
+  "meeresfruechte": {
+    "treffer": [
+      "garnele",
+      "*garnelen",
+      "shrimp",
+      "prawn",
+      "krabbe",
+      "*krabben",
+      "crab",
+      "muschel",
+      "*muscheln",
+      "mussel",
+      "clam",
+      "auster",
+      "oyster",
+      "tintenfisch",
+      "calamari",
+      "kalmar",
+      "oktopus",
+      "octopus",
+      "squid",
+      "hummer",
+      "lobster",
+      "langust",
+      "scampi",
+      "krebs",
+      "*krebs",
+      "jakobsmuschel",
+      "scallop",
+      "barnacle",
+      "meeresfruechte",
+      "seafood"
+    ],
+    "nicht": [
+      "nudelmuschel",
+      "muschelnudel",
+      "conchiglie"
+    ]
+  },
+  "pilze": {
+    "treffer": [
+      "*pilz",
+      "champignon",
+      "*champignons",
+      "pfifferling",
+      "steinpilz",
+      "shiitake",
+      "austernpilz",
+      "kraeuterseitling",
+      "morchel",
+      "trueffel",
+      "portobello",
+      "enoki",
+      "mushroom",
+      "truffle",
+      "porcini"
+    ],
+    "nicht": [
+      "pilzfrei",
+      "trueffelpraline",
+      "schokotrueffel",
+      "chocolate truffle",
+      "mushroom cloud"
+    ]
+  },
+  "nuesse": {
+    "treffer": [
+      "*nuss",
+      "*nuesse",
+      "walnuss",
+      "haselnuss",
+      "mandel",
+      "*mandeln",
+      "cashew",
+      "pistazie",
+      "*pistazien",
+      "pekan",
+      "pecan",
+      "macadamia",
+      "paranuss",
+      "marzipan",
+      "nougat",
+      "nutella",
+      "krokant",
+      "nut",
+      "nuts",
+      "almond",
+      "walnut",
+      "hazelnut",
+      "pistachio"
+    ],
+    "nicht": [
+      "muskatnuss",
+      "muskat",
+      "kokosnuss",
+      "kokos",
+      "nutmeg",
+      "coconut",
+      "erdnuss",
+      "erdnuesse",
+      "peanut",
+      "nussschinken",
+      "nuss schinken",
+      "butternut",
+      "donut",
+      "doughnut",
+      "nutrition"
+    ]
+  },
+  "erdnuesse": {
+    "treffer": [
+      "erdnuss",
+      "*erdnuss",
+      "*erdnuesse",
+      "peanut",
+      "satay"
+    ]
+  },
+  "sesam": {
+    "treffer": [
+      "sesam",
+      "*sesam",
+      "tahin",
+      "tahini",
+      "sesame",
+      "gomasio"
+    ]
+  },
+  "alkohol": {
+    "treffer": [
+      "wein",
+      "rotwein",
+      "*rotwein",
+      "weisswein",
+      "*weisswein",
+      "bier",
+      "*bier",
+      "rum",
+      "whisky",
+      "whiskey",
+      "wodka",
+      "vodka",
+      "likoer",
+      "*likoer",
+      "sekt",
+      "cognac",
+      "brandy",
+      "sherry",
+      "portwein",
+      "marsala",
+      "grappa",
+      "amaretto",
+      "wine",
+      "beer",
+      "stout",
+      "bourbon",
+      "gin",
+      "rumtopf"
+    ],
+    "nicht": [
+      "weinessig",
+      "weinbeere",
+      "weintraube",
+      "weinblaetter",
+      "rumpsteak",
+      "rumaenisch",
+      "bierschinken",
+      "bier schinken",
+      "ginger",
+      "ingwer",
+      "alkoholfrei",
+      "ohne alkohol"
+    ]
+  }
+}

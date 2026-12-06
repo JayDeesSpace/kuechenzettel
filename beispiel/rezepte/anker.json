@@ -1,0 +1,5 @@
+{
+  "_hinweis": "Angebotsanker für Gerichte ohne eigene Rezeptkarte: Schlüssel ist der Rezeptname in Kleinbuchstaben mit Bindestrichen.",
+  "linsen-dal": ["Linsen", "Kokosmilch", "Tomaten", "Zwiebeln"],
+  "gulasch-mit-spaetzle": ["Rindergulasch", "Spätzle", "Paprika", "Zwiebeln"]
+}

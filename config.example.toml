@@ -1,0 +1,58 @@
+# Einstellungen dieser Installation.
+#
+#     cp config.example.toml config.toml
+#
+# config.toml liegt neben den Skripten und gehört nicht ins Repo. Geheimnisse
+# (Pushover, SMTP, Edeka-Client) stehen nicht hier, sondern in .env.
+
+
+[edeka]
+# Markt-ID (GLN) des Edeka-Marktes, dessen Prospekt gelesen wird.
+# Finden mit:  python3 edeka.py --markt <PLZ>
+gln = ""
+
+
+[picnic]
+# Interpreter, in dem python-picnic-api2 installiert ist. Leer: der Interpreter,
+# der angebote.py ausführt — reicht, wenn die Bibliothek dort liegt.
+# python = "~/.venvs/picnic/bin/python"
+
+
+[pfade]
+# Ordner mit index.md, Rezeptkarten und kochlog.md (Format: REZEPTE.md).
+# Relative Pfade gelten ab diesem Ordner. Vorgabe ohne Eintrag: ./rezepte
+# Zum Ausprobieren:  rezepte = "beispiel/rezepte"
+# rezepte = "~/rezepte"
+
+
+[ernaehrung]
+# Was ein Gericht enthält, wird aus Name, Zutaten und Angebotsankern
+# abgeleitet (kategorien.json) und lässt sich auf der Rezeptkarte mit
+# **Enthält:** festlegen. Hier steht nur, was du davon nicht willst.
+#
+# Mögliche Werte:
+#   fleisch  (umfasst schwein, rind, gefluegel, lamm, wild)
+#   schwein, rind, gefluegel, lamm, wild
+#   fisch, meeresfruechte, pilze, nuesse, erdnuesse, sesam, alkohol
+#
+# KEIN ALLERGIESCHUTZ. Die Kategorien werden aus Zutatennamen geraten.
+# Nüsse im fertigen Pesto, Spuren in Fertigprodukten oder eine Zutat, die
+# kategorien.json nicht kennt, fallen durch.
+
+# Nie vorschlagen.
+ausschliessen = []
+
+# Aus der normalen Rotation heraushalten. Ist die Zutat im Rezept weglassbar
+# (**Weglassbar:** auf der Karte oder "(optional)" in der Zutatenliste), kommt
+# das Gericht mit --mit-gemiedenen wieder in Frage — mit dem Hinweis
+# "X WEGLASSEN". Nicht weglassbar heisst: wie ausgeschlossen.
+meiden = []
+
+# Nicht ausschliessen, nur einen Prüfhinweis an den Vorschlag hängen.
+pruefen = []
+
+# Beispiele:
+#   vegetarisch:       ausschliessen = ["fleisch", "fisch", "meeresfruechte"]
+#   ohne Schwein:      ausschliessen = ["schwein"]
+#   Pilze ungern:      meiden = ["pilze"]
+#   Nüsse im Blick:    pruefen = ["nuesse", "erdnuesse"]
