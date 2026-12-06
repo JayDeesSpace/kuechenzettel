@@ -72,6 +72,8 @@
     ],
     "nicht": [
       "dip",
+      "dr oetker",
+      "kuchen",
       "knorr",
       "maggi",
       "schnittlauch fertig"
@@ -123,6 +125,7 @@
       "eiernudeln",
       "eiersalat",
       "eierspaetzle",
+      "punsch",
       "ueberraschungsei"
     ]
   },
@@ -137,6 +140,33 @@
       "hacksteak",
       "hackbraten",
       "hackepeter"
+    ]
+  },
+  "hack": {
+    "treffer": [
+      "*hackfleisch",
+      "gemischtes hack",
+      "rinderhack",
+      "schweinehack"
+    ],
+    "nicht": [
+      "hacksteak",
+      "hackbraten",
+      "hackepeter"
+    ]
+  },
+  "schweinehack": {
+    "treffer": [
+      "schweine hack",
+      "schweinehack",
+      "schweinehackfleisch"
+    ]
+  },
+  "rinderhack": {
+    "treffer": [
+      "rinder hack",
+      "rinderhack",
+      "rinderhackfleisch"
     ]
   },
   "haehnchen": {
@@ -280,6 +310,8 @@
       "*kaese"
     ],
     "nicht": [
+      "brie",
+      "camembert",
       "fleischkaese",
       "kaesebeisser",
       "kaesegebaeck",
@@ -289,7 +321,8 @@
       "kaesesalami",
       "kaesesosse fertig",
       "kaesespaetzle",
-      "kaesewurst"
+      "kaesewurst",
+      "ofenkaese"
     ]
   },
   "frischkaese": {
@@ -318,7 +351,11 @@
       "dressing",
       "drink joghurt",
       "frischkaese",
+      "frucht",
       "geschmack",
+      "heidelbeer",
+      "himbeer",
+      "kirsch",
       "joghurette",
       "joghurt butter",
       "joghurt dressing",
@@ -328,9 +365,12 @@
       "joghurtdrink",
       "laetta",
       "margarine",
+      "pfirsich",
       "pudding",
       "skyr drink",
-      "trinkjoghurt"
+      "stracciatella",
+      "trinkjoghurt",
+      "vanille"
     ]
   },
   "quark": {
@@ -556,8 +596,22 @@
     ],
     "nicht": [
       "asia nudeln fertig",
+      "glasnudeln",
       "instantnudeln",
-      "nudelsalat"
+      "mie",
+      "nudelsalat",
+      "reisnudeln",
+      "soba",
+      "udon"
+    ]
+  },
+  "asianudeln": {
+    "treffer": [
+      "glasnudeln",
+      "mie",
+      "reisnudeln",
+      "soba",
+      "udon"
     ]
   },
   "cannelloni": {
@@ -631,12 +685,15 @@
       "gurken",
       "gurkenmix",
       "hengstenberg",
+      "keks",
+      "lotus",
       "mayo",
       "relish",
       "remoulade",
       "sandwich gurken",
       "spread",
-      "toastbrot suess"
+      "toastbrot suess",
+      "biscuit"
     ]
   },
   "baguette": {
