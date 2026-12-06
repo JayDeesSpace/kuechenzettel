@@ -72,7 +72,7 @@
     ],
     "nicht": [
       "dip",
-      "dr oetker",
+      "oetker",
       "kuchen",
       "knorr",
       "maggi",
@@ -160,6 +160,12 @@
       "schweine hack",
       "schweinehack",
       "schweinehackfleisch"
+    ],
+    "alle": [
+      [
+        ["hackfleisch"],
+        ["schwein"]
+      ]
     ]
   },
   "rinderhack": {
@@ -167,6 +173,12 @@
       "rinder hack",
       "rinderhack",
       "rinderhackfleisch"
+    ],
+    "alle": [
+      [
+        ["hackfleisch"],
+        ["rind"]
+      ]
     ]
   },
   "haehnchen": {
@@ -350,6 +362,7 @@
       "cheesecake",
       "dressing",
       "drink joghurt",
+      "erdbeer",
       "frischkaese",
       "frucht",
       "geschmack",
@@ -598,7 +611,8 @@
       "asia nudeln fertig",
       "glasnudeln",
       "instantnudeln",
-      "mie",
+      "mie nudeln",
+      "mienudeln",
       "nudelsalat",
       "reisnudeln",
       "soba",
@@ -608,7 +622,8 @@
   "asianudeln": {
     "treffer": [
       "glasnudeln",
-      "mie",
+      "mie nudeln",
+      "mienudeln",
       "reisnudeln",
       "soba",
       "udon"
