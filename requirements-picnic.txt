@@ -1,0 +1,2 @@
+# Picnic-Abruf (picnic.py), gern in einem eigenen venv — siehe README
+python-picnic-api2==2.0.1

@@ -41,18 +41,18 @@ solchen Agenten geschrieben.
 ## Voraussetzungen
 
 - Python 3.11 oder neuer, `requests`
-- für Picnic: [python-picnic-api2](https://pypi.org/project/python-picnic-api2/) 2.0.1 und ein Picnic-Konto
+- für Picnic: [python-picnic-api2](https://pypi.org/project/python-picnic-api2/) (Version in `requirements-picnic.txt`) und ein Picnic-Konto
 - für Edeka: kein Konto, aber die Client-Zugangsdaten der Edeka-App (siehe `env.example.txt`)
 
 ## Einrichten
 
 ```bash
 git clone <repo> && cd <repo>
-python3 -m pip install requests
+python3 -m pip install -r requirements.txt
 
 # Picnic-Bibliothek, gern in einem eigenen venv
 python3 -m venv ~/.venvs/picnic
-~/.venvs/picnic/bin/pip install python-picnic-api2==2.0.1
+~/.venvs/picnic/bin/pip install -r requirements-picnic.txt
 
 cp config.example.toml config.toml        # Markt, Rezeptordner, Ernährung
 cp env.example.txt .env && chmod 600 .env  # Geheimnisse

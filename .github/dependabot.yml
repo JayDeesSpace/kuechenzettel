@@ -1,0 +1,15 @@
+# Monatlich prüfen, ob es neuere Versionen der Abhängigkeiten gibt.
+# Sicherheitsupdates kommen unabhängig davon sofort (Repo-Einstellungen).
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Frisch veröffentlichte Versionen erst nach einer Woche vorschlagen —
+    # kompromittierte Releases fallen meist in den ersten Tagen auf.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"

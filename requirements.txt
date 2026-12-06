@@ -1,0 +1,2 @@
+# Laufzeit für alle Skripte außer dem Picnic-Abruf
+requests==2.32.5
