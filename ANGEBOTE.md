@@ -249,7 +249,7 @@ auf. Parallel geht eine Benachrichtigung mit dem Login-Befehl raus.
 **Exit 3 — ein Händler nicht erreichbar.** Mit den vorhandenen Daten
 weiterarbeiten, aber im Ergebnis erwähnen, welcher Händler fehlt.
 
-**Picnic-Token.** `picnic.py` legt sein Token unter
+**Picnic-Token.** `picnic.py` legt sein Token und eine Geräte-ID unter
 `~/.config/picnic/token.json` ab (0600), ausserhalb des Projektordners. Gibt
 es zusätzlich ein Rückfallskript mit eigener Session, repariert ein Login nur
 **einen** der beiden Wege. Welcher gemeint ist, steht im Fehlertext:
