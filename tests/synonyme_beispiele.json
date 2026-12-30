@@ -1,0 +1,82 @@
+{
+  "_hinweis": "Beispiele für synonyme.json, je Anker. Felder: docs/ARBEITSWEISE.md, Abschnitt 'Fehltreffer beheben'.",
+  "Butter": {
+    "ja": ["Kerrygold Butter", "Gut&Günstig Süßrahmbutter"],
+    "nein": ["Butterkäse", "Buttermilch", "Kräuterbutter", "EDEKA Regional - Koch-, Krusten- oder Butterschinken"],
+    "offen_nein": ["Ben & Jerry's Peanut Butter Cup"]
+  },
+  "Sahne": {
+    "ja": ["Schlagsahne 30%"],
+    "nein": ["Maggi Fix Paprika-Rahm Geschnetzeltes", "Dr. Oetker Käse-Sahne Torte", "Zott Sahnejoghurt Himbeer", "Rahmkäse mit Kümmel", "Rahmspinat", "Landliebe Sahne Pudding Vanille"],
+    "offen_ja": ["Kochsahne"]
+  },
+  "Crème fraîche": {
+    "ja": ["Crème fraîche Classic"],
+    "nein": ["Dr. Oetker Mandarinen Schmand Kuchen"]
+  },
+  "Eier": {
+    "ja": ["Eier aus Freilandhaltung"],
+    "nein": ["Gerstacker Eierpunsch", "Henglein Frische Eierspätzle", "Pott Rum oder Eierlikör"]
+  },
+  "Käse": {
+    "ja": ["Bauer Butterkäse", "Gouda jung", "Hüttenkäse"],
+    "nein": ["Rougette Ofenkäse Cremig Mild", "Gut&Günstig Leberkäse fein", "Dr. Oetker Ristorante Mozzarella", "Dr. Oetker Käse-Sahne Torte"]
+  },
+  "Hackfleisch": {
+    "ja": ["Rasting Hackfleisch Pute", "Rinderhackfleisch"],
+    "nein": ["Du Darfst Zwiebelhackbraten", "Erasco Käse-Lauch-Suppe mit Hackfleisch", "Maggi Fix Bauern-Topf mit Hackfleisch"]
+  },
+  "Bacon": {
+    "ja": ["Bacon in Scheiben"],
+    "offen_nein": ["Rasting - Bacon Cheese Bomb"]
+  },
+  "Zwiebeln": {
+    "ja": ["Zwiebeln rot", "Lauchzwiebeln"],
+    "nein": ["Zwiebel-Croutons", "Müllers Hausmacher Zwiebelwurst", "Röstzwiebeln"]
+  },
+  "Tomaten": {
+    "ja": ["Edeka Herzstücke Tomaten fein passiert"],
+    "nein": ["Little Lunch Bio Tomatensuppe", "Edeka Herzstücke Tomatensauce Napoletana mit Käse", "Maggi Fix Tomaten Bolognese"],
+    "offen_ja": ["Edeka Herzstücke Mini Rispentomaten", "Marokko - EDEKA - Mini-Pflaumentomaten"]
+  },
+  "Zucchini": {
+    "ja": ["Zucchini"],
+    "nein": ["Hundefutter mit Zucchini"]
+  },
+  "Paprika": {
+    "ja": ["Spitzpaprika rot"],
+    "nein": ["Funny-frisch Jumpys Paprika", "Ruhrtaler Mortadella mit Kirschpaprika"]
+  },
+  "Joghurt": {
+    "ja": ["Elinas Joghurt Griechischer Art"],
+    "nein": ["Landliebe Fruchtjoghurt Kirsche", "Ritter Sport Joghurt"]
+  },
+  "Quark": {
+    "ja": ["Speisequark Magerstufe"],
+    "nein": ["FruchtZwerge Fruchtquark Pfirsich Kirsche Himbeere"]
+  },
+  "Nudeln": {
+    "ja": ["De Cecco Fusilli", "Bandnudeln"],
+    "nein": ["Soba Nudeln", "Yum Yum Instantnudeln Huhn"]
+  },
+  "Udon-Nudeln": {
+    "offen_ja": ["Udon Nudeln"]
+  },
+  "Hefe": {
+    "ja": ["Frische Hefe"],
+    "nein": ["Hefeweizen alkoholfrei"]
+  },
+  "Baguette": {
+    "ja": ["Ciabatta", "Baguette zum Aufbacken"],
+    "nein": ["Bistro Baguette Salami"],
+    "offen_ja": ["Weizenbaguette"]
+  },
+  "Kidneybohnen": {
+    "ja": ["Kidneybohnen"],
+    "nein": ["Tchibo Espresso Bohnen"]
+  },
+  "vegane Bratwurst": {
+    "ja": ["Rügenwalder Mühle Vegane Bratwurst"],
+    "nein": ["Rostbratwurst", "Alpro Hafer Drink Barista vegan"]
+  }
+}

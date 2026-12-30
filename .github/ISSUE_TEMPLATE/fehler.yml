@@ -1,0 +1,22 @@
+name: Fehler
+description: Etwas verhält sich anders als dokumentiert, oder ein Angebot passt nicht zur Zutat.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Dieses Repo ist öffentlich. Bitte keine Namen, Orte, Markt-IDs, Tokens
+        oder Pfade aus dem eigenen Netz.
+  - type: textarea
+    id: ist
+    attributes:
+      label: Was passiert?
+      description: Befehl und Ausgabe. Bei Fehltreffern die Ausgabe von `planer.py --pruefe <Zutat>`.
+    validations:
+      required: true
+  - type: textarea
+    id: soll
+    attributes:
+      label: Was sollte passieren?
+    validations:
+      required: true

@@ -13,3 +13,11 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "deps"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "deps"

@@ -142,6 +142,12 @@ Wie `synonyme.json` aufgebaut ist und wann ein Veto wohin gehört, steht in
 [`PLANER.md`](PLANER.md). Drogerie und Tierfutter werden vorher schon über
 `NONFOOD_RE` in `angebote.py` aussortiert.
 
+## Mitentwickeln
+
+Wie Änderungen entstehen und wie die Tests laufen, steht in
+[`docs/ARBEITSWEISE.md`](docs/ARBEITSWEISE.md). Warum das Projekt so gebaut ist,
+erklären die [Architekturentscheidungen](docs/adr/README.md).
+
 ## Lizenz
 
 MIT, siehe [`LICENSE`](LICENSE). Die Picnic-Anbindung nutzt

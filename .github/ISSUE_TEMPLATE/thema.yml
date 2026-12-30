@@ -1,0 +1,24 @@
+name: Thema
+description: Neue Funktion oder geändertes Verhalten.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Dieses Repo ist öffentlich. Bitte keine Namen, Orte, Markt-IDs, Tokens
+        oder Pfade aus dem eigenen Netz.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+    validations:
+      required: true
+  - type: textarea
+    id: beispiel
+    attributes:
+      label: Beispiel
+      description: Woran würdest du merken, dass es funktioniert? Daraus wird die Spec.
+  - type: textarea
+    id: fragen
+    attributes:
+      label: Offene Fragen
