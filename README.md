@@ -41,7 +41,7 @@ solchen Agenten geschrieben.
 ## Voraussetzungen
 
 - Python 3.11 oder neuer, `requests`
-- für Picnic: [python-picnic-api2](https://pypi.org/project/python-picnic-api2/) (Version in `requirements-picnic.txt`) und ein Picnic-Konto
+- für Picnic: [python-picnic-api2](https://pypi.org/project/python-picnic-api2/) (Version in `requirements-picnic.txt`, braucht Python 3.13) und ein Picnic-Konto
 - für Edeka: kein Konto, aber die Client-Zugangsdaten der Edeka-App (siehe `env.example.txt`)
 
 ## Einrichten
@@ -72,7 +72,8 @@ rezepte = "beispiel/rezepte"   # zum Ausprobieren; später der eigene Ordner
 ```
 
 Einmalig bei Picnic anmelden (fragt E-Mail, Passwort und SMS-Code; gespeichert
-wird nur das Token, unter `~/.config/picnic/token.json`):
+werden nur das Token und eine zufällige Geräte-ID, unter
+`~/.config/picnic/token.json`):
 
 ```bash
 ~/.venvs/picnic/bin/python picnic.py login

@@ -2,9 +2,9 @@
 """
 Picnic-Angebote ("Alle Aktionen") lokal abrufen.
 
-Basis: python-picnic-api2 == 2.0.1 — dieselbe Bibliothek, die Home Assistant Core
-pinnt (`homeassistant/components/picnic/manifest.json`). Damit erben wir deren
-Session-, Login-, 2FA- und Header-Pflege statt sie zu duplizieren.
+Basis: python-picnic-api2 (Version in requirements-picnic.txt) — dieselbe
+Bibliothek, die Home Assistant Core benutzt. Damit erben wir deren Session-,
+Login-, 2FA- und Header-Pflege statt sie zu duplizieren.
 
 Ergänzt wird nur, was der Bibliothek fehlt: der Abruf der Aktionsseite
     GET /pages/promo-page-root
@@ -12,10 +12,13 @@ Ergänzt wird nur, was der Bibliothek fehlt: der Abruf der Aktionsseite
 PML-/Fusion-Baums zu flachen Angebotsdatensätzen.
 
 Auth-Modell:
-  - `login`: interaktiv (Benutzer/Passwort/OTP), speichert NUR das Auth-Token.
+  - `login`: interaktiv (Benutzer/Passwort/OTP), speichert NUR Auth-Token
+    und Geräte-ID, nie die Zugangsdaten.
   - `fetch`: unbeaufsichtigt mit gespeichertem Token.
+  - Die Geräte-ID ist eine Zufallszahl der Bibliothek. Ohne sie zu speichern,
+    wäre jeder Abruf für Picnic ein neues Gerät.
 
-Token: ~/.config/picnic/token.json, 0600 — bewusst ausserhalb des Projekt-
+Ablage: ~/.config/picnic/token.json, 0600 — bewusst ausserhalb des Projekt-
 ordners, damit es weder in ein Repo noch in einen synchronisierten Ordner gerät.
 
 Die Bibliothek braucht ein eigenes Python-Environment, wenn sie nicht im
@@ -38,6 +41,7 @@ import stat
 import sys
 from datetime import datetime
 from getpass import getpass
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 try:
@@ -47,8 +51,14 @@ except ModuleNotFoundError:
     sys.exit(
         "python-picnic-api2 fehlt. Einrichten, z. B. in einem eigenen venv:\n"
         "  python3 -m venv ~/.venvs/picnic\n"
-        "  ~/.venvs/picnic/bin/pip install python-picnic-api2==2.0.1\n"
+        "  ~/.venvs/picnic/bin/pip install -r requirements-picnic.txt\n"
         "und den Interpreter in config.toml unter [picnic] python eintragen."
+    )
+if not hasattr(PicnicAPI, "device_id"):
+    sys.exit(
+        "python-picnic-api2 ist zu alt, nötig ist mindestens 2.0.3. In der "
+        "Umgebung aus config.toml [picnic] python aktualisieren:\n"
+        f"  {sys.executable} -m pip install -r requirements-picnic.txt"
     )
 
 PROMO_PAGE = "promo-page-root"          # DE-Aktionsseite ("Alle Aktionen")
@@ -59,17 +69,33 @@ TOKEN_FILE = Path.home() / ".config" / "picnic" / "token.json"
 
 # ------------------------------------------------------------------ Token-Ablage
 
-def save_token(token: str, country: str) -> None:
+def save_token(token: str, country: str, device_id: str) -> None:
     TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
-    TOKEN_FILE.write_text(json.dumps({"auth_token": token, "country_code": country}))
+    TOKEN_FILE.write_text(json.dumps({"auth_token": token, "country_code": country,
+                                      "device_id": device_id}))
     os.chmod(TOKEN_FILE, stat.S_IRUSR | stat.S_IWUSR)  # 0600
 
 
-def load_token() -> tuple[str, str]:
+def load_token() -> tuple[str, str, str | None]:
     if not TOKEN_FILE.exists():
         sys.exit("Kein Token gefunden. Zuerst einmalig:  picnic.py login")
     blob = json.loads(TOKEN_FILE.read_text())
-    return blob["auth_token"], blob.get("country_code", "DE")
+    return blob["auth_token"], blob.get("country_code", "DE"), blob.get("device_id")
+
+
+def bekannte_geraete_id() -> str | None:
+    """Fürs erneute Anmelden: dasselbe Gerät bleiben, auch wenn das Token weg ist."""
+    try:
+        return json.loads(TOKEN_FILE.read_text()).get("device_id")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def bibliothek() -> str:
+    try:
+        return f"python-picnic-api2=={version('python-picnic-api2')}"
+    except PackageNotFoundError:
+        return "python-picnic-api2"
 
 
 # -------------------------------------------------------------------- PML-Parsing
@@ -182,7 +208,7 @@ def cmd_login(country: str) -> None:
 
     # PicnicAPI löst bei 2FA-Pflicht Picnic2FARequired aus; die Session hält
     # bereits das Zwischentoken, deshalb wird dasselbe Objekt weiterbenutzt.
-    api = PicnicAPI(country_code=country.upper())
+    api = PicnicAPI(country_code=country.upper(), device_id=bekannte_geraete_id())
     try:
         api.login(username, password)
     except Exception as exc:
@@ -198,7 +224,7 @@ def cmd_login(country: str) -> None:
     token = api.session.auth_token
     if not token:
         sys.exit("Login fehlgeschlagen: kein Auth-Token erhalten.")
-    save_token(token, country.upper())
+    save_token(token, country.upper(), api.device_id)
     print(f"OK — Token gespeichert in {TOKEN_FILE} (0600).")
 
 
@@ -208,8 +234,12 @@ def find_group_ids(page) -> list[str]:
 
 
 def cmd_fetch(out_path: str | None, raw_path: str | None, groups: bool) -> None:
-    token, country = load_token()
-    api = PicnicAPI(auth_token=token, country_code=country)
+    token, country, device_id = load_token()
+    api = PicnicAPI(auth_token=token, country_code=country, device_id=device_id)
+    if not device_id:
+        # Vor dem ersten Abruf sichern: scheitert er, soll der nächste Lauf
+        # trotzdem mit derselben ID kommen.
+        save_token(token, country, api.device_id)
 
     # add_picnic_headers=True setzt x-picnic-agent/-did; ohne sie antworten
     # die /pages/*-Endpunkte nicht.
@@ -224,7 +254,7 @@ def cmd_fetch(out_path: str | None, raw_path: str | None, groups: bool) -> None:
 
     fresh = api.session.auth_token
     if fresh and fresh != token:
-        save_token(fresh, country)  # Token rotiert im Betrieb -> mitziehen
+        save_token(fresh, country, api.device_id)  # Token rotiert im Betrieb -> mitziehen
 
     promos = extract_promotions(page)
     by_key = {(p["product_id"], p["promotion_id"]): p for p in promos}
@@ -255,7 +285,7 @@ def cmd_fetch(out_path: str | None, raw_path: str | None, groups: bool) -> None:
     result = {
         "fetched_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "source": {"page_id": PROMO_PAGE, "country": country,
-                   "library": "python-picnic-api2==2.0.1"},
+                   "library": bibliothek()},
         "count": len(promos),
         "promotions": promos,
     }
