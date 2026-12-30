@@ -58,6 +58,7 @@
       "sahne pudding",
       "sahnequark",
       "schlemmerfilet",
+      "spinat",
       "sahnesosse",
       "sahnesteif",
       "thomy",
@@ -466,6 +467,7 @@
       "lauchzwiebel"
     ],
     "nicht": [
+      "croutons",
       "hackbraten",
       "roestzwiebel",
       "wurst",
@@ -726,7 +728,8 @@
     ],
     "nicht": [
       "hefeteig fertig",
-      "hefeextrakt"
+      "hefeextrakt",
+      "hefeweizen"
     ]
   },
   "pizzateig": {
@@ -767,6 +770,8 @@
       "ciabatta"
     ],
     "nicht": [
+      "bistro baguette",
+      "bistrobaguette",
       "bolo-baguette"
     ]
   },
